@@ -7,13 +7,29 @@ public class Gamer_Hemose_1592A {
         int t = sc.nextInt();
         while (t-- > 0) {
             int n = sc.nextInt();
-            int h = sc.nextInt();
-            int[] a = new int[n];
+            long h = sc.nextLong();
+            long h1 = 0;
+            long h2 = 0;
             for (int i = 0; i < n; i++) {
-                a[i] = sc.nextInt();
+                int a = sc.nextInt();
+                if (a >= h1) {
+                    h2 = h1;
+                    h1 = a;
+                } else if (a > h2) {
+                    h2 = a;
+                }
             }
-            Arrays.sort(a);
-            
+            long pair = h / (h1 + h2);
+            long rem = h % (h1 + h2);
+
+            if (rem == 0) {
+                pair = 2 * pair;
+            } else if (rem <= h1) {
+                pair = 2 * pair + 1;
+            } else {
+                pair = 2 * pair + 2;
+            }
+            System.out.println(pair);
         }
         sc.close();
     }
